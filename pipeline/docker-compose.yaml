@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: "root"
       POSTGRES_DB: "ny_taxi"
     volumes:
-      - "ny_taxi_postgres_data:/var/lib/postgresql"
+      - "ny_taxi_postgres_data:/var/lib/postgresql/data"
     ports:
       - "5432:5432"
 
@@ -19,6 +19,8 @@ services:
       - "pgadmin_data:/var/lib/pgadmin"
     ports:
       - "8085:80"
+    depends_on:
+      - pgdatabase
 
 volumes:
   ny_taxi_postgres_data:
